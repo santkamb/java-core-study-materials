@@ -1,0 +1,1210 @@
+Angular Installation Basic Step
+
+Step 1: Install Node.js
+
+Angular requires Node.js.
+
+Go to: https://nodejs.org
+Download the LTS (Long Term Support) version.
+Install it with default settings.
+
+Verify installation:
+node -v
+npm -v
+
+
+Step 2: Install Angular CLI
+
+Open Command Prompt, PowerShell, or Terminal and run:
+
+npm install -g @angular/cli
+
+Verify installation:
+ng version
+
+Step 3: Create a New Angular Project
+
+Navigate to your desired workspace folder:
+
+cd D:\Projects
+
+Create a project:
+
+ng new my-angular-app
+
+Angular will ask:
+
+
+Would you like to add Angular routing? (Y/N)
+
+Choose:Y
+
+
+Next:
+Which stylesheet format would you like to use?
+
+Choose: CSS
+
+Angular will create the project and install dependencies automatically.
+
+Step 4: Navigate into Project
+
+cd my-angular-app
+
+Step 5: Run the Application
+
+
+ng serve
+
+or
+
+ng serve --open
+
+Output:
+
+
+✔ Compiled successfully.
+
+Open browser:
+
+http://localhost:4200
+
+You should see the Angular welcome page.
+
+Step 6: Open Project in VS Code
+
+If VS Code is installed:
+
+code .
+
+
+//Angular Project Repo URL
+https://github.com/Harsha-Global/harsha-angular
+
+
+Component : Components are the main building blocks of Angular applications. Each component represents a part of a larger web page. Organizing an application into components helps provide structure to your project, clearly separating code into specific parts that are easy to maintain and grow over time.
+
+create component using below command
+
+ng generate component component-name
+ng g c Header
+
+It automatically generate 4 files 
+ header.css  ->
+ header.html
+
+ header.ts-> The TypeScript code defines the component's behavior and logic. It includes properties, methods, and lifecycle hooks that control how the component interacts with the DOM, handles user input, and responds to changes in its state or props.
+ 
+header.spec.ts
+
+
+// generate component without template file 
+
+ng g c user --inline-template
+
+// generate component without css file
+ng generate component user --inline-style=false
+
+
+Using components
+
+You build an application by composing multiple components together. For example, if you are building a user profile page, you might break the page up into several components like this:
+
+UserProfile
+UserBiography
+ProfilePhoto
+UserAddress
+
+Here, the UserProfile component uses several other components to produce the final page.
+
+To import and use a component, you need to:
+
+In your component's TypeScript file, add an import statement for the component you want to use.
+In your @Component decorator, add an entry to the imports array for the component you want to use.
+In your component's template, add an element that matches the selector of the component you want to use.
+Here's an example of a UserProfile component importing a ProfilePhoto component: 
+
+
+
+What is Binding in Angular?
+Binding is a mechanism to connect data between the Component (TypeScript) and the View (HTML Template).
+It allows Angular to synchronize data between the UI and application logic.
+
+Angular Provides 4 types of Data Binding
+
+1.Interpolation - ({{}})
+
+   @Component({
+  template: `
+    <p>Your color preference is {{ theme }}.</p>
+   <h2> {{name}}
+  Age :{{age}} </h2>
+  `,
+  ...
+})
+export class App {
+  theme = 'dark';
+  name ="santosh";
+  age = 28;
+}
+
+2. Property Binding ([])- Used to pass value from component to HTML property
+   Syntax in HTML
+   [property]="value"
+
+ ex.  <img [src]="imageUrl">
+       <button [disabled] ="isDIsabled">Save </button>
+       <div [class.active] ="isActive">
+             welcome
+        </div>
+
+
+     In Typescript
+      export class AppComponent{
+             imageUrl ="assets/log.png";
+             isDisabled =true;
+             isActive=true;
+     }
+     
+
+3.Event Binding (())- Used when user performs Event
+  HTML Syntax
+   (event) ="method()"
+
+Typescript
+ 
+  export class AppComponent{
+             showMessage()
+              {
+                alert("Button Cliked");
+               }
+     }
+
+
+
+     <button (click) ="showMessage()"> Click me </button>
+
+    
+
+4.Two-way Binding ([()])
+    Two-Way Data Binding means data can flow in both directions:
+       Component → View
+       View → Component
+When the component value changes, the UI updates automatically.
+When the user changes the value in the UI, the component variable updates automatically.
+
+Syntax in HTML
+   
+   [(ngModel)]="variableName"
+
+In app.component.ts
+   export class AppComponent {
+       username: string = 'Santosh';
+     }
+
+app.component.html
+  <input type="text" [(ngModel)]="username">
+  <p>Hello {{ username }}</p>
+
+User Changes Input
+
+If the user types:Santosh Kamble
+
+Angular automatically updates:
+
+in TypeScript
+username = "Santosh Kamble";
+
+Real-Time Example
+
+  export class AppComponent {
+  amount = 100;
+}
+
+
+In HTML
+<input type="number" [(ngModel)]="amount">
+ 
+<p>Entered Amount: {{ amount }}</p>
+ 
+<p>GST (18%): {{ amount * 0.18 }}</p>
+ 
+<p>Total: {{ amount + (amount * 0.18) }}</p>
+
+If user enters:200
+
+Output automatically becomes:
+  Entered Amount: 200
+  GST: 36
+Total: 236
+
+No manual update required.
+
+
+Required Setup for ngModel
+
+Angular does not recognize ngModel by default.
+
+Import FormsModule:
+
+app.module.ts
+import { FormsModule } from '@angular/forms';
+ 
+@NgModule({
+imports: [
+BrowserModule,
+FormsModule
+]
+})
+export class AppModule {
+ }
+
+For Standalone Components:
+
+TypeScript
+
+import { FormsModule } from '@angular/forms';
+ 
+@Component({
+standalone: true,
+imports: [FormsModule]
+})
+export class AppComponent {
+}
+   
+
+Example 
+  @Component({
+  template: `
+    <ul [class]="listClasses"> ... </ul>
+    <section [class]="sectionClasses()"> ... </section>
+    <button [class]="buttonClasses()"> ... </button>
+  `,
+  ...
+})
+export class UserProfile {
+  listClasses = 'full-width outlined';
+  sectionClasses = signal(['expandable', 'elevated']);
+  buttonClasses = signal({
+    highlighted: true,
+    embiggened: false,
+  });
+}
+
+
+What is Control Flow in Angular?
+
+Control Flow allows you to control what should be displayed in the HTML template based on conditions or loops.
+
+Think of it like Java:
+
+Java
+if(condition) {
+// execute
+}
+ 
+for(item : list) {
+// repeat
+}
+
+Angular provides similar functionality in templates.
+
+Angular Control Flow Types
+
+1. @if
+
+Used for conditional rendering.
+
+Component
+TypeScript
+export class AppComponent {
+isLoggedIn = true;
+a=10;
+b =30;
+
+}
+ 
+
+Template (Angular 17+)
+HTML
+@if(isLoggedIn) {
+<h2>Welcome Santosh</h2>
+}
+
+@if (a > b) {
+  {{ a }} is greater than {{ b }}
+} @else if (b > a) {
+  {{ a }} is less than {{ b }}
+} @else {
+  {{ a }} is equal to {{ b }}
+}
+
+
+2. @for
+
+Used to display a list of items.
+
+@for (item of items; track item.id) {
+  {{ item.name }}
+}
+
+Why is track in @for blocks important?
+The track expression allows Angular to maintain a relationship between your data and the DOM nodes on the page. This allows Angular to optimize performance by executing the minimum necessary DOM operations when the data changes.
+
+@for (item of items; track item.id; let idx = $index, e = $even) {
+  <p>Item #{{ idx }}: {{ item.name }}</p>
+}
+
+Ex.
+
+Component
+TypeScript
+export class AppComponent {
+ 
+students = [
+'Rahul',
+'Amit',
+'Santosh',
+'Priya'
+];
+ 
+}
+Template
+HTML
+<ul>
+@for(student of students; track student) {
+<li>{{student}}</li>
+}
+</ul>
+Output
+HTML
+Rahul
+Amit
+Santosh
+Priya
+
+Providing a fallback for @for blocks with the @empty block
+You can optionally include an @empty section immediately after the @for block content. The content of the @empty block displays when there are no items:
+
+@for (item of items; track item.name) {
+  <li>{{ item.name }}</li>
+} @empty {
+  <li>There are no items.</li>
+}
+
+
+Real World Example: Employee List
+Component
+TypeScript
+employees = [
+{id:1,name:'Santosh'},
+{id:2,name:'Rahul'},
+{id:3,name:'Amit'}
+];
+Template
+HTML
+<table>
+ 
+@for(emp of employees; track emp.id){
+ 
+<tr>
+<td>{{emp.id}}</td>
+<td>{{emp.name}}</td>
+</tr>
+ 
+}
+ 
+</table>
+
+
+
+Conditionally display content with the @switch block
+While the @if block is great for most scenarios, the @switch block provides an alternate syntax to conditionally render data. Its syntax closely resembles JavaScript's switch statement.
+
+Component
+TypeScript
+role = 'ADMIN';
+Template
+HTML
+
+@switch(role){
+ 
+@case('ADMIN'){
+<h2>Admin Dashboard</h2>
+}
+ 
+@case('USER'){
+<h2>User Dashboard</h2>
+}
+ 
+@default{
+<h2>Guest Dashboard</h2>
+}
+ 
+}
+Output
+
+Admin Dashboard
+
+
+Complete Real Project Example
+
+Imagine an Employee Management Application.
+
+employee.component.ts
+TypeScript
+export class EmployeeComponent {
+ 
+loading = false;
+ 
+employees = [
+{
+id:1,
+name:'Santosh',
+department:'IT'
+},
+{
+id:2,
+name:'Rahul',
+department:'HR'
+}
+];
+ 
+}
+employee.component.html
+HTML
+@if(loading){
+ 
+<h2>Loading...</h2>
+ 
+}
+@else{
+ 
+<table border="1">
+ 
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Department</th>
+</tr>
+ 
+@for(emp of employees; track emp.id){
+ 
+<tr>
+<td>{{emp.id}}</td>
+<td>{{emp.name}}</td>
+<td>{{emp.department}}</td>
+</tr>
+ 
+}
+@empty{
+ 
+<tr>
+<td colspan="3">
+No Employees Found
+</td>
+</tr>
+ 
+}
+ 
+</table>
+ 
+}
+
+
+Pipes:Pipes are special operators in Angular template expressions that allow you to transform data declaratively in your template. Pipes let you declare a transformation function once and then use that transformation across multiple templates. Angular pipes use the vertical bar character (|)
+
+In Angular, a Pipe is a feature used to transform data in templates without changing the original data.
+
+Syntax in HTML
+
+
+{{ value | pipeName }}
+
+Example:
+
+1. Uppercase Pipe
+
+HTML
+
+<p>{{ 'hello angular' | uppercase }}</p>
+
+Output:
+HELLO ANGULAR
+
+2. Date Pipe
+
+HTML
+<p>{{ today | date:'dd/MM/yyyy' }}</p>
+
+Output:
+
+19/10/2026
+
+3. Currency Pipe
+HTML
+<p>{{ price | currency:'INR' }}</p>
+
+Output:
+
+
+₹1,000.00
+
+4. Percent Pipe
+HTML
+<p>{{ 0.75 | percent }}</p>
+
+Output:
+
+75%
+
+Chaining Pipes
+
+You can apply multiple pipes:
+
+HTML
+{{ username | lowercase | titlecase }}
+
+
+ Pipe operator precedence
+
+The pipe operator has lower precedence than other binary operators, including +, -, *, /, %, &&, ||, and ??.
+
+
+<!-- firstName and lastName are concatenated before the result is passed to the uppercase pipe -->
+{{ firstName + lastName | uppercase }}
+
+check
+
+The pipe operator has higher precedence than the conditional (ternary) operator.
+
+{{ (isAdmin ? 'Access granted' : 'Access denied') | uppercase }}
+
+check
+
+If the same expression were written without parentheses:
+
+{{ isAdmin ? 'Access granted' : 'Access denied' | uppercase }}
+
+
+Custom Pipes
+
+ Creating custom pipes
+
+You can define a custom pipe by implementing a TypeScript class PipeTransform with the @Pipe decorator. A pipe must have two things:
+
+    A name, specified in the pipe decorator
+    A method named transform that performs the value transformation.
+
+The TypeScript class should additionally implement the PipeTransform interface to ensure that it satisfies the type signature for a pipe.
+
+import { Pipe, PipeTransform } from '@angular/core';
+ 
+@Pipe({
+name: 'reverse'
+})
+export class ReversePipe implements PipeTransform {
+transform(value: string): string {
+return value.split('').reverse().join('');
+}
+}
+
+Use it in HTML:
+
+HTML
+{{ 'Angular' | reverse }}
+
+Output:
+
+ralugnA
+
+
+ng-content:
+
+ng-content is Angular's Content Projection feature. It allows a parent component to pass HTML/content into a child component and decide where that content should be displayed.
+
+Think of it like a slot in Web Components or a placeholder in a template.
+
+A Modal/Dialog component is one of the best real-world examples to understand ng-content.
+
+Without ng-content, your modal would always show fixed content.
+
+Imagine you create a reusable modal
+modal.component.html
+
+<div class="overlay">
+  <div class="modal">
+
+    <div class="modal-header">
+      <ng-content select="[title]"></ng-content>
+    </div>
+
+    <div class="modal-body">
+      <ng-content select="[body]"></ng-content>
+    </div>
+
+    <div class="modal-footer">
+      <ng-content select="[footer]"></ng-content>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+Problem Without ng-content
+
+Suppose you create a card component:
+
+TypeScript
+@Component({
+selector: 'app-card',
+template: `
+<div class="card">
+<h2>Title</h2>
+<p>Description</p>
+</div>
+`
+})
+export class CardComponent {}
+ 
+
+Usage:
+
+HTML
+<app-card></app-card>
+
+Output:
+
+HTML
+--------------------
+Title
+Description
+--------------------
+ 
+
+But what if different pages need different content?
+
+You don't want to create a new card component every time.
+
+This is where ng-content helps.
+
+Basic Usage
+Child Component
+HTML
+<div class="card">
+<ng-content></ng-content>
+</div>
+Parent Component
+HTML
+<app-card>
+<h2>Welcome</h2>
+<p>This content comes from parent.</p>
+</app-card>
+Rendered Output
+HTML
+<div class="card">
+<h2>Welcome</h2>
+<p>This content comes from parent.</p>
+</div>
+
+Angular Directives:
+           if Components are the building blocks of Angular, then Directives are the instructions that tell Angular how an HTML element should behave or appear.
+
+Think of it this way:
+
+
+HTML Element = Car 🚗
+Directive = Driver 👨‍✈️
+
+The car exists, but the driver decides where it goes.
+
+Similarly, directives modify the behavior, appearance, or structure of an element.
+
+What is a Directive?
+
+A Directive is a class that adds behavior to HTML elements.
+
+Example:
+
+HTML
+<p *ngIf="isLoggedIn">
+Welcome User
+</p>
+
+Here:
+
+HTML
+*ngIf
+
+is a directive.
+
+It tells Angular:
+
+
+If condition is true
+Show element
+Else
+Remove element
+Types of Directives
+
+Angular has 3 types of directives.
+
+Plain Text
+1. Component Directive
+2. Structural Directive
+3. Attribute Directive
+   
+
+Dependency Injection :
+       Dependency Injection (DI) is a design pattern in which Angular creates and supplies required dependencies to a class instead of the class creating them itself. Angular manages dependencies using Injectors and Providers. DI promotes loose coupling, reusability, testability, and maintainability. Services are typically registered using providedIn: 'root' and injected through constructors.
+
+Let's first understand the problem.
+
+Suppose you have a component that needs user data.
+
+Without DI
+TypeScript
+export class UserComponent {
+ 
+userService = new UserService();
+ 
+}
+Problem
+
+UserComponent
+|
+---> directly creates UserService
+
+The component is tightly coupled to UserService.
+
+If tomorrow:
+
+UserService changes
+Mock service is needed for testing
+Another implementation is required
+
+You must modify the component.
+
+
+What is Injection?
+
+Providing the dependency automatically.
+
+Instead of:
+
+TypeScript
+
+new UserService()
+
+Angular creates and provides it.
+
+TypeScript
+
+constructor(
+private userService: UserService
+){}
+
+Angular says:
+
+Don't worry.
+I will create UserService
+and inject it for you.
+
+
+Basic Example:
+
+  Step 1: Create Service
+
+You can create a service using the Angular CLI with the following command:
+
+ng generate service CUSTOM_NAME
+
+This command creates a dedicated CUSTOM_NAME.ts file in your src directory.
+
+You can also manually create a service by adding the @Service() decorator to a TypeScript class. This tells Angular that you can use the class as an injectable dependency.
+
+The following example defines a service that allows users to add and retrieve data:
+src/app/basic-data-store.ts
+
+import {Service} from '@angular/core';
+
+@Service()
+export class BasicDataStore {
+  private data: string[] = [];
+
+  addData(item: string): void {
+    this.data.push(item);
+  }
+
+  getData(): string[] {
+    return [...this.data];
+  }
+}
+
+
+
+TypeScript
+@Injectable({
+providedIn: 'root'
+})
+export class UserService {
+ 
+getUser() {
+return 'John';
+}
+ 
+}
+
+Step 2: Inject Service
+
+TypeScript
+@Component({...})
+export class UserComponent {
+ 
+constructor(
+private userService: UserService
+) {}
+ 
+ngOnInit() {
+console.log(
+this.userService.getUser()
+);
+}
+ 
+}
+
+
+
+How Angular Internally Works
+
+When Angular sees:
+
+TypeScript
+constructor(
+private userService: UserService
+)
+
+It performs:
+
+1. Look for UserService
+2. Find provider
+3. Create instance
+4. Inject into constructor
+
+
+
+
+Example:
+
+   You can also manually create a service by adding the @Service() decorator to a TypeScript class. This tells Angular that you can use the class as an injectable dependency.
+
+The following example defines a service that allows users to add and retrieve data:
+src/app/basic-data-store.ts
+
+import {Service} from '@angular/core';
+
+@Service()
+export class BasicDataStore {
+  private data: string[] = [];
+
+  addData(item: string): void {
+    this.data.push(item);
+  }
+
+  getData(): string[] {
+    return [...this.data];
+  }
+}
+ 
+
+How services become available
+
+Services are provisioned at the root level by default. When a service is provided globally, Angular guarantees three main benefits:
+
+    Singleton Instance: Creates a single, shared instance for the entire application.
+    Global Availability: Automatically accessible anywhere without manual provider registration.
+    Tree-shakability: Ensures the service is excluded from the final production bundle if your code never explicitly uses it.
+
+
+Using the @Service vs @Injectable decorator
+
+The @Service decorator serves as a modern, ergonomic shorthand for the traditional @Injectable({ providedIn: 'root' }) syntax.
+
+Use this quick reference to decide which decorator fits your scenario:
+
+ When to use @Service vs @Injectable
+
+Reach for @Service when you are creating a new singleton class that uses inject() for its dependencies. Keep using @Injectable when you need any of the following:
+
+    Constructor-based dependency injection. @Service only supports the inject() function.
+    Advanced provider configuration such as useClass, useValue, useExisting, or useFactory. @Service exposes a single factory option instead.
+    Non-root scopes such as providedIn: 'platform'.
+
+Injecting a service
+
+Once you've created a service with providedIn: 'root', you can inject it anywhere in your application using the inject() function from @angular/core.
+Injecting into a component
+
+import {Component, inject} from '@angular/core';
+import {BasicDataStore} from './basic-data-store';
+
+@Component({
+  selector: 'app-example',
+  template: `
+    <div>
+      <p>{{ dataStore.getData() }}</p>
+      <button (click)="dataStore.addData('More data')">Add more data</button>
+    </div>
+  `,
+})
+export class Example {
+  dataStore = inject(BasicDataStore);
+}
+
+check
+Injecting into another service
+
+import {inject, Service} from '@angular/core';
+import {AdvancedDataStore} from './advanced-data-store';
+
+@Service()
+export class BasicDataStore {
+  private advancedDataStore = inject(AdvancedDataStore);
+  private data: string[] = [];
+
+  addData(item: string): void {
+    this.data.push(item);
+  }
+
+  getData(): string[] {
+    return [...this.data, ...this.advancedDataStore.getData()];
+  }
+}
+
+
+
+
+
+What is @Injectable()?
+
+@Injectable() is a decorator that marks a class as available for Angular's Dependency Injection system. It allows Angular to create and inject the service wherever needed.
+
+What is ngOnInit()?
+
+ngOnInit() is a lifecycle hook that Angular calls once after creating a component and initializing its input properties. It is commonly used for API calls, data loading, and component initialization.
+
+Most Important Difference
+
+constructor()
+
+✅ Dependency Injection
+
+✅ Object creation
+
+ngOnInit()
+
+✅ API calls
+
+✅ Initialization logic
+
+✅ Load data
+
+Rule of thumb: Use the constructor to inject dependencies and ngOnInit() to execute initialization code
+
+
+
+providedIn: 'root':
+
+ registers a service with Angular's root injector, making it available throughout the application as a singleton service. Angular creates a single shared instance that can be injected into any component, directive, or service.
+
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthService {}
+
+
+Routing :
+         In Angular Routing allows you to navigate between different components/pages in a Single Page Application (SPA) without reloading the browser.
+Think of it like this:
+
+URL                    Component
+
+/home          --->    HomeComponent
+
+/about         --->    AboutComponent
+
+/products      --->    ProductComponent
+
+/profile       --->    ProfileComponent
+
+When the URL changes, Angular loads the corresponding component.
+
+
+Why Routing?
+
+Without routing:
+Entire page reloads every time
+
+With Angular Routing:
+Only component changes
+Browser stays on same page
+Fast user experience
+
+Example:
+
+
+Amazon
+ 
+/home
+/products
+/cart
+/orders
+
+Angular simply swaps components.
+
+Basic Routing Flow
+
+User Clicks Link
+|
+V
+URL Changes
+|
+V
+Angular Router Checks Route
+|
+V
+Loads Matching Component
+
+Define routes:
+              In Angular, a route is an object that defines which component should render for a specific URL path or pattern, as well as additional configuration options about what happens when a user navigates to that URL.
+
+Step 1: Create Components
+        ng generate component home
+        ng generate component about
+        ng generate component contact
+
+Step 2: Configure Routes
+app.routes.ts
+TypeScript
+import { Routes } from '@angular/router';
+import { HomeComponent } from './home/home.component';
+import { AboutComponent } from './about/about.component';
+import { ContactComponent } from './contact/contact.component';
+ 
+export const routes: Routes = [
+{
+path: 'home',
+component: HomeComponent
+},
+{
+path: 'about',
+component: AboutComponent
+},
+{
+path: 'contact',
+component: ContactComponent
+}
+];
+
+Step 3: Add Router Outlet
+
+app.component.html
+HTML
+<h1>My Angular App</h1>
+ 
+<router-outlet></router-outlet>
+What is router-outlet?
+Think of it as a placeholder.
+
+Current Route Component
+gets loaded here
+
+Example:
+
+HTML
+<router-outlet></router-outlet>
+
+Here is a basic example of a route:
+
+import {AdminPage} from './app-admin';
+
+const adminPage = {
+  path: 'admin',
+  component: AdminPage,
+};
+
+check
+
+For this route, when a user visits the /admin path, the app will display the AdminPage component.
+
+ Managing routes in your application
+
+Most projects define routes in a separate file that contains routes in the filename.
+
+A collection of routes looks like this:
+
+import {Routes} from '@angular/router';
+import {HomePage} from './home-page';
+import {AdminPage} from './admin-page';
+
+export const routes: Routes = [
+  {
+    path: '',
+    component: HomePage,
+  },
+  {
+    path: 'admin',
+    component: AdminPage,
+  },
+];
+
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule],
+})
+export class AppRoutingModule {}
+
+
+Define URL Paths with Route Parameters
+
+Parameterized URLs allow you to define dynamic paths that allow multiple URLs to the same component while dynamically displaying data based on parameters in the URL.
+
+You can define this type of pattern by adding parameters to your route’s path string and prefixing each parameter with the colon (:) character.
+
+
+The following example displays a user profile component based on the user id passed in through the URL.
+
+import {Routes} from '@angular/router';
+import {UserProfile} from './user-profile/user-profile';
+
+const routes: Routes = [{path: 'user/:id', component: UserProfile}];
+
+
+
+In this example, URLs such as /user/leeroy and /user/jenkins render the UserProfile component. This component can then read the id parameter and use it to perform additional work, such as fetching data
+
+You can also define paths with multiple parameters:
+
+import {Routes} from '@angular/router';
+import {UserProfile} from './user-profile';
+import {SocialMediaFeed} from './social-media-feed';
+
+const routes: Routes = [
+  {path: 'user/:id/:social-media', component: SocialMediaFeed},
+  {path: 'user/:id', component: UserProfile},
+];
+
+With this new path, users can visit /user/leeroy/youtube and /user/leeroy/bluesky and see respective social media feeds based on the parameter for the user leeroy.
+
+
+
+
+
+
+
+
+
